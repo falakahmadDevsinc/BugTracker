@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+@plugin "daisyui" {
+  themes: light --default, dark --prefersdark, cupcake, bumblebee, emerald,
+    corporate, synthwave, retro, cyberpunk, valentine, halloween, garden, forest,
+    aqua, lofi, pastel, fantasy, wireframe, black, luxury, dracula, cmyk, autumn,
+    business, acid, lemonade, night, coffee, winter, dim, nord, sunset,
+    caramellatte, abyss, silk;
+}
+
+.some-lottie svg path {
+  background: transparent !important;
+}
+.loader-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.loader {
+  position: relative;
+  width: 25rem;
+  height: 25rem;
+  transform: rotate(165deg);
+}
+
+.loader:before,
+.loader:after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: block;
+  width: 0.75em;
+  height: 0.75em;
+  border-radius: 0.375em;
+  transform: translate(-50%, -50%);
+}
+
+.loader:before {
+  animation: before8 2s infinite;
+}
+
+.loader:after {
+  animation: after6 2s infinite;
+}
+
+@keyframes before8 {
+  0% {
+    width: 0.75em; /* from 0.5em */
+    box-shadow: 1.5em -0.75em rgba(225, 20, 98, 0.75),
+      -1.5em 0.75em rgba(111, 202, 220, 0.75);
+  }
+
+  35% {
+    width: 3.75em; /* from 2.5em */
+    box-shadow: 0 -0.75em rgba(225, 20, 98, 0.75),
+      0 0.75em rgba(111, 202, 220, 0.75);
+  }
+
+  70% {
+    width: 0.75em; /* from 0.5em */
+    box-shadow: -1.5em -0.75em rgba(225, 20, 98, 0.75),
+      1.5em 0.75em rgba(111, 202, 220, 0.75);
+  }
+
+  100% {
+    box-shadow: 1.5em -0.75em rgba(225, 20, 98, 0.75),
+      -1.5em 0.75em rgba(111, 202, 220, 0.75);
+  }
+}
+
+@keyframes after6 {
+  0% {
+    height: 0.75em; /* from 0.5em */
+    box-shadow: 0.75em 1.5em rgba(61, 184, 143, 0.75),
+      -0.75em -1.5em rgba(233, 169, 32, 0.75);
+  }
+
+  35% {
+    height: 3.75em; /* from 2.5em */
+    box-shadow: 0.75em 0 rgba(61, 184, 143, 0.75),
+      -0.75em 0 rgba(233, 169, 32, 0.75);
+  }
+
+  70% {
+    height: 0.75em; /* from 0.5em */
+    box-shadow: 0.75em -1.5em rgba(61, 184, 143, 0.75),
+      -0.75em 1.5em rgba(233, 169, 32, 0.75);
+  }
+
+  100% {
+    box-shadow: 0.75em 1.5em rgba(61, 184, 143, 0.75),
+      -0.75em -1.5em rgba(233, 169, 32, 0.75);
+  }
+}
+/* global.css or index.css */
+/* Light mode stays default */
+.rdt_Pagination select {
+  @apply bg-white text-black border border-gray-300 rounded px-4 py-1;
+}
+
+/* Dark mode overrides */
+.dark .rdt_Pagination select {
+  @apply bg-black text-white border border-gray-300 rounded px-4 py-1;
+}
+/* body {
+  outline: 1px solid red;
+}
+* {
+  outline: 1px dashed blue;
+} */
+/* Mobile layout: stack columns vertically */
+@media (max-width: 640px) {
+  .e-kanban .e-kanban-table {
+    display: flex;
+    flex-direction: column;
+  }
+  .e-kanban .e-kanban-row {
+    display: flex;
+    flex-direction: column;
+  }
+  .e-kanban .e-kanban-content {
+    min-height: auto;
+  }
+}
